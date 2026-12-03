@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+1. Why do we put login/, register/ and api/ inside app/?
+Because Next.js uses the app/ directory for its file-system-based routing.
 
-## Getting Started
+Next.js automatically identifies routes based on the folders and special files inside app/.
 
-First, run the development server:
+Next.js automatically creates these routes:
+File	URL
+login/page.js	/login
+register/page.js	/register
+api/auth/register/route.js	/api/auth/register
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Notice that:
+- page.js defines a frontend page.
+- route.js defines a backend API endpoint.
+Both are inside app/ because Next.js manages routing for both there.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+We can absolutely keep controllers and services inside app/. Next.js does not prohibit it. The important question is why we generally choose to keep them outside.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Let's understand what actually happens.
+1. app/ has a special responsibility in Next.js
+Next.js treats app/ as a routing and application entry-point directory.
 
-## Learn More
+It uses special filenames such as:
+- page.js — defines a page.
+- layout.js — defines a layout.
+- route.js — defines an API endpoint.
+- loading.js — defines a loading UI.
+- error.js — defines error handling UI.
+Other ordinary files and folders inside app/ do not automatically become routes.
 
-To learn more about Next.js, take a look at the following resources:
+The reason is separation of concerns and architectural boundaries.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Think about it this way:
+- app/ contains files that participate in the Next.js application routing and rendering system.
+- controllers/, services/, repositories/ contain reusable application modules that aren't inherently tied to Next.js routing.
