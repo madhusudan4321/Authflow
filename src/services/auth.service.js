@@ -1,11 +1,11 @@
-import { connectDB } from '@/lib/db'
-import { bcrypt } from bcryptjs
+import { connectDb } from '@/lib/db'
+import bcrypt from "bcryptjs"
 import { findUserByEmail, createUser } from "@/repositories/user.repository"
 
-export async function registrationService(data){
-    await connectDB();
+export async function registerService(data){
+    await connectDb();
     
-    const {username, email, password } = data;
+    const {name, email, password } = data;
     const emailexist = await findUserByEmail(email);
 
     if(emailexist){
@@ -15,7 +15,7 @@ export async function registrationService(data){
     const hashedpassword = await bcrypt.hash(password,10);
 
     const user = await createUser({
-        username,
+        name,
         email,
         password: hashedpassword
     });
