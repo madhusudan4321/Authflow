@@ -1,10 +1,10 @@
-import { userSchema } from '@/validations/auth.validation'
-import { registerService } from '@/services/auth.services'
+import { registerSchema } from '@/validations/auth.validation'
+import { registerService } from '@/services/auth.service'
 
 export default async function registerController(request){
     try{
         const data = await request.json();
-        const validation = await userSchema.safeParse(data);
+        const validation = registerSchema.safeParse(data);
         if(!validation.success){
             return Response.json({
                 success: false,
