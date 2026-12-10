@@ -25,3 +25,22 @@ export async function registerService(data){
         email: user.email
     }
 }
+
+export async function loginService(data){
+    await connectDB();
+    const {email,password} = data;
+    const normalizedEmail = email.trim().toLowerCase();
+    const existinguser = await findUserByEmail(normalizedEmail);
+    if(!existinguser){
+        throw new Error("Invalid email!");
+    }
+    const isMatch = await bcrypt.compare(password,existinguser.password);
+    if(!isMatch){
+        throw new Error("Incorrect password!")
+    }
+
+    return{
+        name: existinguser.name,
+        email:existinguser.email
+    }
+}
