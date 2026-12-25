@@ -22,7 +22,7 @@ export default function Register(){
     }
     
     async function handleSubmit(e){
-        e.preventDefault();
+        e.preventDefault();//stops the browser's built-in default action from happening for eg refresh when click submit
 
         setLoading(true);
         setMessage("");
