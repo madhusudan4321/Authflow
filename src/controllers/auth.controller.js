@@ -19,10 +19,16 @@ export async function registerController(request){
             });
         }
         const result = await registerService(validation.data);
+        const token = await createToken({
+            name:result.name,
+            email:result.email
+        });
+
         return Response.json({
             success: true,
             message: "Registration Successful!",
-            data: result
+            data: result,
+            token
         });
         
     }catch(error){
