@@ -3,6 +3,8 @@ import { registerService } from '@/services/auth.service'
 import { loginSchema } from '@/validations/auth.validation'
 import { loginService } from '@/services/auth.service'
 import {createToken} from "@/lib/jwt"
+import {cookies} from "next/headers"
+
 
 export async function registerController(request){
     try{
