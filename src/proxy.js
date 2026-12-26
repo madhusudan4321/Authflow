@@ -2,14 +2,17 @@ import { NextResponse } from "next/server";
 import { getSession } from "@/lib/session";
 
 export async function proxy(request){
-    const sessionId = request.headers.get("x-session-id");
+    const sessionId = request.cookies.get("session_id")?.value;
     const user = sessionId?getSession(sessionId):null;
 
     if(!user){
-        return NextResponse.json(
-            {success:false, message:"Unautharized"},
-            {status:401}
-        );
+        if(request.nextUrl.pathname.startsWith("/api/")){
+                return NextResponse.json(
+                {success:false, message:"Unautharized"},
+                {status:401}
+            );
+        }
+        return NextResponse.redirect(new URL("/login",request.url));
     }
 
     //forward user claims to your route/controller
@@ -20,10 +23,10 @@ export async function proxy(request){
     return NextResponse.next({
         request: {headers: requestHeaders},
     });
-    
+
     //return NextResponse.next();
 }
 
 export const config = {
-    matcher: ["/api/session-profile/:path*"],
+    matcher: ["/dashboard/:path*", "/profile/:path*", "/settings/:path*", "/api/profile/:path*"],
 };

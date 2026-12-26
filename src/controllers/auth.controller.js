@@ -51,6 +51,14 @@ export async function loginController(request){
             name: result.name,
             email: result.email,
         });
+
+        //Store only the sessionId inside an httpOnly cookie
+        const cookieStore = await cookies();
+        cookieStore.set("session_id",sessionId,{
+            httpOnly: true,
+            path: "/",
+            maxAge: 60*60,
+        });
         
         return Response.json({
             success:true,
@@ -67,4 +75,20 @@ export async function loginController(request){
             status: 500
         });
     }
+}
+
+
+export async function logoutController(){
+    const cookieStore = await cookies();
+    const sessionId = cookieStore.get("session_id")?.value;
+
+    if(sessionId){
+        deleteSession(sessionId);
+    }
+    cookieStore.delete("session_id");
+
+    return Response.json({
+        success:true,
+        message: "Session ended and cookie cleared!",
+    });
 }
