@@ -54,11 +54,18 @@ export async function loginController(request){
             email:result.email,
         });
         
+        //Store the jwt int the httpOnly cookie
+        const cookieStore = await cookies();
+        cookieStore.set("token",token,{
+            httpOnly: true,
+            path:"/", //Available in all routes in your app
+            maxAge: 60*60 // expires in 1hour
+        });
+
         return Response.json({
             success:true,
             message: "Logged in successfully!",
-            data: result,
-            token,
+            data: result
         });
 
     }catch(error){
@@ -69,4 +76,14 @@ export async function loginController(request){
             status: 500
         });
     }
+}
+
+export async function logoutController(){
+    const cookieStore = await cookies();
+    cookieStore.delete("token");
+
+    return Response.json({
+        success: true,
+        message: "Logged out and cookie cleared",
+    });
 }
