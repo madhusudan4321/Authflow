@@ -2,6 +2,7 @@ import { registerSchema } from '@/validations/auth.validation'
 import { registerService } from '@/services/auth.service'
 import { loginSchema } from '@/validations/auth.validation'
 import { loginService } from '@/services/auth.service'
+import {createToken} from "@/lib/jwt"
 
 export async function registerController(request){
     try{
@@ -46,11 +47,18 @@ export async function loginController(request){
             });
         }
         const result = await loginService(validation.data);
+
+        //Generate the JWT using user details returned by the login service
+        const token = await createToken({
+            name:result.name,
+            email:result.email,
+        });
         
         return Response.json({
             success:true,
             message: "Logged in successfully!",
-            data: result
+            data: result,
+            token,
         });
 
     }catch(error){
