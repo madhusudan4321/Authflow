@@ -3,7 +3,7 @@ import Link from "next/link"
 export default function Register(){
     return(
         <div className="flex min-h-screen items-center justify-center">
-            <div classname="w-80 space-y-4">
+            <div className="w-80 space-y-4">
                 <h1 className="text-2xl font-bold">
                     Register
                 </h1>
