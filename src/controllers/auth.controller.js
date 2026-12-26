@@ -46,10 +46,16 @@ export async function loginController(request){
             });
         }
         const result = await loginService(validation.data);
+        //create session
+        const sessionId = createSession({
+            name: result.name,
+            email: result.email,
+        });
         
         return Response.json({
             success:true,
             message: "Logged in successfully!",
+            sessionId,
             data: result
         });
 
